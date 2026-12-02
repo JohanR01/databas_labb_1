@@ -16,5 +16,29 @@ namespace lab_3.Controllers
             ViewBag.error = error;
             return View(teams);
         }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult Create(TeamDetails team)
+        {
+            team.Name = team.Name?.Trim() ?? "";
+            team.Country = team.Country?.Trim() ?? "";
+
+            TeamMethods teamMethods = new TeamMethods();
+            string error = "";
+
+            int i = teamMethods.InsertTeam(team, out error);
+            if (i == 1)
+                return RedirectToAction("Index");
+
+            ViewBag.error = error;
+            return View(team);
+            
+        }
     }
+    
 }

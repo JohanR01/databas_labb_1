@@ -36,4 +36,25 @@ public TeamMethods() { }
         }
         return teams;
     }
+
+    public int InsertTeam(TeamDetails team, out string errormsg)
+    {
+        errormsg = "";
+
+        using var conn = new NpgsqlConnection(_connectionString);
+        try
+        {
+            conn.Open();
+            using var cmd = new NpgsqlCommand(
+            "INSERT INTO teams (name, country) VALUES (@name, @country)", conn);
+            cmd.Parameters.AddWithValue("name", team.Name);
+            cmd.Parameters.AddWithValue("country", team.Country);
+            return cmd.ExecuteNonQuery();
+        }
+        catch (Exception e)
+        {
+            errormsg = e.Message;
+            return 0;
+        }
+    }
 }
