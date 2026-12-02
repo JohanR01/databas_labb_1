@@ -1,7 +1,11 @@
+using lab_3.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<TeamMethods>();
+
 
 var app = builder.Build();
 

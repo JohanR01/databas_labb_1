@@ -109,3 +109,4 @@
 /Users/johan/Documents/Skol_arbete/databas/Lab_1/databas_labb_1/lab_3/obj/Debug/net11.0/lab_3.genruntimeconfig.cache
 /Users/johan/Documents/Skol_arbete/databas/Lab_1/databas_labb_1/lab_3/obj/Debug/net11.0/ref/lab_3.dll
 /Users/johan/Documents/Skol_arbete/databas/Lab_1/databas_labb_1/lab_3/obj/Debug/net11.0/lab_3.csproj.Up2Date
+/Users/johan/Documents/Skol_arbete/databas/Lab_1/databas_labb_1/lab_3/obj/Debug/net11.0/lab_3.csproj.AssemblyReference.cache
