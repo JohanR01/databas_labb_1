@@ -1,0 +1,20 @@
+@model IEnumerable<lab_3.Models.TeamDetails>
+
+<h1>Alla lag</h1>
+
+@if (!string.IsNullOrEmpty(ViewBag.error))
+{
+    <p class="text-danger">Fel: @ViewBag.error</p>
+}
+
+<table class="table">
+    <tr><th>ID</th><th>Namn</th><th>Land</th></tr>
+    @foreach (var team in Model)
+    {
+        <tr>
+            <td>@team.TeamsID</td>
+            <td>@team.Name</td>
+            <td>@team.Country</td>
+        </tr>
+    }
+</table>

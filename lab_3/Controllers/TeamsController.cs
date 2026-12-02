@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using lab_3.Models;
+using Microsoft.AspNetCore.Routing.Tree;
 
 namespace lab_3.Controllers
 {
@@ -8,21 +9,12 @@ namespace lab_3.Controllers
         // GET: TeamsController
         public ActionResult Index()
         {
-            return View();
+            TeamMethods teamMethods = new TeamMethods();
+            string error = "";
+
+            List<TeamDetails> teams = teamMethods.GetTeams(out error);
+            ViewBag.error = error;
+            return View(teams);
         }
-
-        [HttpGet]
-        public IActionResult Create()
-        {
-            return View();
-        }
-        
-        public ActionResult CreateTeam(TeamDetails team)
-        {
-
-
-            return View();
-        }
-
     }
 }

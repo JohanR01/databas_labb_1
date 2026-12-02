@@ -1,4 +1,4 @@
-﻿namespace lab_3;
+﻿namespace lab_3.Models;
 
 public class DriversDetails
 {
