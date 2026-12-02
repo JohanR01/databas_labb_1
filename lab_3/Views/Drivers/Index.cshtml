@@ -1,0 +1,21 @@
+@model IEnumerable<lab_3.Models.DriversDetails>
+
+<h1>Alla Förare</h1>
+
+@if (!string.IsNullOrEmpty(ViewBag.error))
+{
+    <p class="text-danger">Fel: @ViewBag.error</p>
+}
+
+<table class="table">
+    <tr><th>ID</th><th>Namn</th><th>Födelseår</th><th>Lag-ID</th></tr>
+    @foreach (var driver in Model)
+    {
+        <tr>
+            <td>@driver.DriversID</td>
+            <td>@driver.Name</td>
+            <td>@driver.BirthDateYear</td>
+            <td>@driver.TeamID</td>
+        </tr>
+    }
+</table>
