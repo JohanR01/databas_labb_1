@@ -8,14 +8,14 @@
 }
 
 <table class="table">
-    <tr><th>ID</th><th>Namn</th><th>Födelseår</th><th>Lag-ID</th></tr>
+    <tr><th>ID</th><th>Namn</th><th>Födelseår</th><th>Lag-Namn</th></tr>
     @foreach (var driver in Model)
     {
         <tr>
             <td>@driver.DriversID</td>
             <td>@driver.Name</td>
             <td>@driver.BirthDateYear</td>
-            <td>@driver.TeamID</td>
+            <td>@driver.TeamName</td>
         </tr>
     }
 </table>

@@ -18,7 +18,9 @@ public DriversMethods() { }
         try
         {
             conn.Open();
-            using var cmd = new NpgsqlCommand("SELECT drivers_id, name, birth_date_year, team_id FROM drivers", conn);
+            using var cmd = new NpgsqlCommand("SELECT d.drivers_id, d.name, d.birth_date_year, d.team_id, t.name " +
+            "FROM drivers d " +
+            "JOIN teams t ON d.team_id = t.teams_id", conn);
             using var reader = cmd.ExecuteReader();
             while (reader.Read())
             {
@@ -27,7 +29,8 @@ public DriversMethods() { }
                     DriversID = reader.GetInt32(0),
                     Name = reader.GetString(1),
                     BirthDateYear = reader.GetInt32(2),
-                    TeamID = reader.GetInt32(3)
+                    TeamID = reader.GetInt32(3),
+                    TeamName = reader.GetString(4)
                 });
             }
         }
@@ -37,4 +40,5 @@ public DriversMethods() { }
         }
         return drivers;
     }
+    
 }

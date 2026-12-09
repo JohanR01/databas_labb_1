@@ -40,5 +40,4 @@ namespace lab_3.Controllers
             
         }
     }
-    
 }
